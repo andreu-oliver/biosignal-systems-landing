@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Self-hosted platform for collecting continuous health data from research participants via Fitbit wearable devices — enrollment, syncing, and Grafana dashboards.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Biosignal Systems">
+    <meta property="og:title" content="Multimodal Sensor Platform — Biosignal Systems">
+    <meta property="og:description" content="Self-hosted platform for collecting continuous health data from research participants via Fitbit wearable devices — enrollment, syncing, and Grafana dashboards.">
+    <meta property="og:url" content="https://biosignalsystems.com/multimodal-sensor-platform.html">
+    <meta property="og:image" content="https://biosignalsystems.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Multimodal Sensor Platform — Biosignal Systems">
+    <meta name="twitter:description" content="Self-hosted platform for collecting continuous health data from research participants via Fitbit wearable devices — enrollment, syncing, and Grafana dashboards.">
+    <title>Multimodal Sensor Platform — Biosignal Systems</title>
+    <link rel="canonical" href="https://biosignalsystems.com/multimodal-sensor-platform.html">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": "https://biosignalsystems.com/#org",
+                "name": "Biosignal Systems",
+                "url": "https://biosignalsystems.com/",
+                "description": "Independent neurotechnology consultancy for eye tracking, EEG, fNIRS and biosignal research."
+            },
+            {
+                "@type": "Article",
+                "@id": "https://biosignalsystems.com/multimodal-sensor-platform.html#article",
+                "headline": "Multimodal Sensor Platform",
+                "description": "Self-hosted platform for collecting continuous health data from research participants via Fitbit wearable devices — enrollment, syncing, and Grafana dashboards.",
+                "url": "https://biosignalsystems.com/multimodal-sensor-platform.html",
+                "isPartOf": { "@id": "https://biosignalsystems.com/#org" },
+                "about": [
+                    "Wearable health data",
+                    "Fitbit integration",
+                    "Research data collection",
+                    "Clinical compliance"
+                ],
+                "keywords": "wearable health data, Fitbit, research data collection, clinical compliance, Grafana, OAuth",
+                "inLanguage": "en"
+            }
+        ]
+    }
+    </script>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230e5e57'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fffff8;
+            --text-color: #1a1a1a;
+            --accent: #0e5e57;
+            --line: #e3dfd6;
+            --sans: 'Space Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --serif: 'Newsreader', Georgia, 'Times New Roman', Times, serif;
+            --mono: 'IBM Plex Mono', 'Courier New', Courier, monospace;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 2vw 6vw;
+            line-height: 1.5;
+            font-family: var(--serif);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            margin-bottom: 0;
+            border-bottom: 1px solid currentColor;
+            font-family: var(--sans);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+        }
+
+        nav .logo {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            font-size: 1.1rem;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        nav .nav-label {
+            color: #888;
+        }
+
+        .page-header {
+            margin-top: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .breadcrumbs {
+            font-family: var(--sans);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #999;
+            margin: 0;
+            padding: 0.5rem 0 0 0;
+            display: flex;
+            align-items: center;
+            gap: 0.4em;
+        }
+
+        .home-link {
+            display: flex;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .home-link:hover {
+            color: var(--accent);
+        }
+
+        .home-icon {
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .page-header h1 {
+            font-family: var(--sans);
+            font-size: clamp(1.6rem, 4vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            margin: 0 0 0.75rem 0;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .tag {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.05em;
+            color: #888;
+            border: 1px solid var(--line);
+            padding: 0.2rem 0.6rem;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr 2fr;
+                align-items: start;
+            }
+        }
+
+        .section-marker {
+            font-family: var(--sans);
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin: 0;
+            border-top: 3px solid var(--accent);
+            padding-top: 1rem;
+            position: sticky;
+            top: 2rem;
+        }
+
+        .body-copy {
+            font-size: 1.1rem;
+            line-height: 1.65;
+        }
+
+        .body-copy p {
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .body-copy h3 {
+            font-family: var(--sans);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin: 1.5rem 0 0.5rem 0;
+        }
+
+        .callout {
+            font-family: var(--sans);
+            font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            margin: 2rem 0 2rem 0;
+            padding: 1.5rem 2rem;
+            border-left: 3px solid var(--accent);
+            color: #444;
+        }
+
+        .tech-specs {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+        }
+
+        .tech-specs li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--line);
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .tech-specs li:first-child {
+            border-top: 1px solid var(--line);
+        }
+
+        .tech-specs .spec-label {
+            font-family: var(--sans);
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #888;
+        }
+
+        footer {
+            margin-top: 5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid currentColor;
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            color: #888;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 0.5rem;
+                align-items: flex-start;
+            }
+            .tech-specs li {
+                grid-template-columns: 1fr;
+                gap: 0.15rem;
+            }
+            .callout {
+                padding: 1rem 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a class="logo" href="index.html">BIOSIGNAL SYSTEMS</a>
+        <span class="nav-label">Project</span>
+    </nav>
+
+    <p class="breadcrumbs">
+        <a class="home-link" href="index.html" aria-label="Back to home">
+            <svg class="home-icon" width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 5.5L5.5 1.5L10 5.5"/>
+                <path d="M2.5 4.5V9.5H8.5V4.5"/>
+                <rect x="4.5" y="7" width="2" height="2.5"/>
+            </svg>
+        </a>
+        &gt; Projects &gt; Multimodal Sensor Platform
+    </p>
+
+    <header class="page-header">
+        <h1>Multimodal Sensor Platform</h1>
+        <div class="tags">
+            <span class="tag">Wearable health data</span>
+            <span class="tag">Multi-study research</span>
+            <span class="tag">Clinical compliance</span>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="content-grid" id="platform">
+            <h2 class="section-marker">The platform</h2>
+            <div class="body-copy">
+                <p>This project enables the <a href="https://euit.fdsll.cat/en/research-groups/" target="_blank"> Complex Health Diagnoses and Interventions from Occupation and Care (OCCARE)</a> research group with a self-hosted platform for collecting continuous health data from research participants via Fitbit wearable devices. It handles the full lifecycle: enrolling participants through OAuth, syncing daily health metrics, and visualising the data in Grafana dashboards&mdash;built specifically for researchers running wearable device studies.</p>
+
+                <p>Participants connect their Fitbit accounts through a secure enrollment page. The system then automatically collects steps, heart rate, sleep, and activity data on a daily basis, storing everything in an encrypted local database. When the same Fitbit device is handed to a new participant, the system cleanly revokes the previous user's tokens and transitions the enrollment.</p>
+
+                <div class="callout">
+                    The platform is designed for clinical research workflows: compliance-grade audit logging, automatic data quality detection, and a zero-open-ports deployment model accessible only through a Cloudflare tunnel.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-grid" id="why">
+            <h2 class="section-marker">Why it matters</h2>
+            <div class="body-copy">
+                <p>Wearable devices generate rich longitudinal health data, but collecting it for research is cumbersome. Fitbit's consumer APIs weren't designed for multi-participant studies, and managing OAuth tokens, rate limits, and data gaps at scale becomes a significant burden for research teams.</p>
+
+                <p>This platform abstracts that complexity. A clinician enrolls participants in minutes, daily syncing runs unattended, and dashboards give researchers real-time visibility into study progress. The system handles the messy realities of real-world data collection&mdash;devices that don't sync, tokens that expire, participants who share devices&mdash;so researchers can focus on analysis rather than infrastructure.</p>
+            </div>
+        </section>
+
+        <section class="content-grid" id="setup">
+            <h2 class="section-marker">Technical setup</h2>
+            <div class="body-copy">
+                <p>The system is built around four components, deployed on a single server with Docker and systemd.</p>
+
+                <ul class="tech-specs">
+                    <li><span class="spec-label">Enrollment</span><span>Flask web app with Fitbit OAuth, Fernet-encrypted token storage, CSRF protection, per-endpoint rate limiting</span></li>
+                    <li><span class="spec-label">Sync engine</span><span>CLI module with configurable data streams (steps, heart rate, sleep, activity), 0.5s API pacing, two-timestamp data quality tracking</span></li>
+                    <li><span class="spec-label">API client</span><span>Structured error hierarchy with thread-safe per-user token refresh via RLock closures</span></li>
+                    <li><span class="spec-label">Dashboards</span><span>Dockerised Grafana with SQLite datasource plugin, auto-provisioned per-participant and study-wide views</span></li>
+                    <li><span class="spec-label">Audit logging</span><span>Structured JSONL logs covering enrollment, sync, token refresh, device handoff, and auth failures</span></li>
+                    <li><span class="spec-label">Security</span><span>Fernet token encryption (AES-128-CBC + HMAC-SHA256), Cloudflare tunnel, localhost-only ports</span></li>
+                    <li><span class="spec-label">Deployment</span><span>Two-command server bootstrap, daily systemd timers for sync and backup</span></li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <span>&copy; 2026 Biosignal Systems</span>
+        <span>Neurotechnology consultancy</span>
+    </footer>
+
+</body>
+</html>
