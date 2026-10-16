@@ -339,6 +339,40 @@
             border-bottom: 1px solid var(--accent);
         }
 
+        .support-highlight {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            border: 2px solid var(--accent);
+            background: rgba(14, 94, 87, 0.06);
+            padding: 1rem 1.1rem;
+            margin: 0 0 1.75rem 0;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .support-highlight:hover {
+            background: rgba(14, 94, 87, 0.12);
+            transform: translateY(-1px);
+        }
+
+        .support-highlight .label {
+            display: block;
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.25rem;
+        }
+
+        .support-highlight .title {
+            display: block;
+            font-family: var(--sans);
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0;
+        }
+
         footer {
             margin-top: 10vh;
             padding-top: 2rem;
@@ -395,6 +429,11 @@
             <h2 class="section-marker">Offer</h2>
             <div class="body-copy">
                 <p>We provide independent consultancy across the full lifecycle of neurotechnology research&mdash;from methodological planning to laboratory deployment. Our expertise spans the major eye tracking, EEG, fNIRS, and biosignal acquisition platforms.</p>
+
+                <a href="research-technical-support.html" class="support-highlight">
+                    <span class="label">New service</span>
+                    <span class="title">Research technical support package &rarr;</span>
+                </a>
 
                 <h3>Consultancy Services</h3>
                 <ul class="services-list">
