@@ -315,6 +315,12 @@
             opacity: 0.75;
         }
 
+        .service-card-link {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+        }
+
         .project-info h3 {
             font-family: var(--sans);
             font-size: 1.4rem;
@@ -445,13 +451,14 @@
             <div class="body-copy">
                 <p>We provide independent consultancy across the full lifecycle of neurotechnology research&mdash;from methodological planning to laboratory deployment. Our expertise spans the major eye tracking, EEG, fNIRS, and biosignal acquisition platforms.</p>
 
-                <div class="service-card service-card--highlighted">
-                    <span class="label">New Service</span>
-                    <h3>Research technical support package</h3>
-                    <div class="service-card-content">
-                        <a href="research-technical-support.html">View package &rarr;</a>
+                <a href="research-technical-support.html" class="service-card-link">
+                    <div class="service-card service-card--highlighted">
+                        <span class="label">New Service</span>
+                        <h3>Research technical support package &rarr;</h3>
+                        <div class="service-card-content">
+                        </div>
                     </div>
-                </div>
+                </a>
 
                 <div class="service-card">
                     <span class="label">Service</span>
@@ -503,13 +510,13 @@
                 <p>Selected projects that showcase our approach to integrating neurotechnology in real research environments.</p>
 
                 <a href="multimodal-sensor-platform.html" class="project-link">
-                <div class="project-block">
-                    <div class="project-info">
-                        <h3>Multimodal Sensor Platform</h3>
-                        <p>Design and deployment of a synchronized data acquisition platform combining eye tracking, EEG, and autonomic signals for cognitive load assessment in applied settings.</p>
-                        <span class="project-cta">View case study &rarr;</span>
+                    <div class="project-block">
+                        <div class="project-info">
+                            <h3>Multimodal Sensor Platform</h3>
+                            <p>Design and deployment of a synchronized data acquisition platform combining eye tracking, EEG, and autonomic signals for cognitive load assessment in applied settings.</p>
+                            <span class="project-cta">View case study &rarr;</span>
+                        </div>
                     </div>
-                </div>
                 </a>
 
                 <a href="music-visual-world-paradigm.html" class="project-link">
