@@ -339,23 +339,25 @@
             border-bottom: 1px solid var(--accent);
         }
 
-        .support-highlight {
+        .service-card {
             display: block;
-            text-decoration: none;
             color: inherit;
-            border: 2px solid var(--accent);
-            background: rgba(14, 94, 87, 0.06);
+            border: 1px solid var(--line);
+            background: rgba(227, 223, 214, 0.2);
             padding: 1rem 1.1rem;
             margin: 0 0 1.75rem 0;
-            transition: background 0.2s, transform 0.2s;
         }
 
-        .support-highlight:hover {
-            background: rgba(14, 94, 87, 0.12);
-            transform: translateY(-1px);
+        .service-card--highlighted {
+            border: 2px solid var(--accent);
+            background: rgba(14, 94, 87, 0.06);
         }
 
-        .support-highlight .label {
+        .service-card--highlighted .label {
+            font-weight: 700;
+        }
+
+        .service-card .label {
             display: block;
             font-family: var(--mono);
             font-size: 0.68rem;
@@ -365,12 +367,25 @@
             margin-bottom: 0.25rem;
         }
 
-        .support-highlight .title {
-            display: block;
+        .service-card h3 {
             font-family: var(--sans);
             font-size: 1rem;
             font-weight: 700;
+            text-transform: none;
             letter-spacing: 0;
+            margin: 0 0 0.75rem 0;
+        }
+
+        .service-card-content > :last-child {
+            margin-bottom: 0;
+        }
+
+        .service-card-content a {
+            color: var(--accent);
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            text-decoration-color: var(--accent);
         }
 
         footer {
@@ -430,21 +445,34 @@
             <div class="body-copy">
                 <p>We provide independent consultancy across the full lifecycle of neurotechnology research&mdash;from methodological planning to laboratory deployment. Our expertise spans the major eye tracking, EEG, fNIRS, and biosignal acquisition platforms.</p>
 
-                <a href="research-technical-support.html" class="support-highlight">
-                    <span class="label">New service</span>
-                    <span class="title">Research technical support package &rarr;</span>
-                </a>
+                <div class="service-card service-card--highlighted">
+                    <span class="label">New Service</span>
+                    <h3>Research technical support package</h3>
+                    <div class="service-card-content">
+                        <a href="research-technical-support.html">View package &rarr;</a>
+                    </div>
+                </div>
 
-                <h3>Consultancy Services</h3>
-                <ul class="services-list">
-                    <li>Methodological planning &amp; study design</li>
-                    <li>Experiment setup &amp; stimuli presentation</li>
-                    <li>Laboratory planning &amp; device integration</li>
-                    <li>Data management pipelines</li>
-                </ul>
+                <div class="service-card">
+                    <span class="label">Service</span>
+                    <h3>Consultancy Services</h3>
+                    <div class="service-card-content">
+                        <ul class="services-list">
+                            <li>Methodological planning &amp; study design</li>
+                            <li>Experiment setup &amp; stimuli presentation</li>
+                            <li>Laboratory planning &amp; device integration</li>
+                            <li>Data management pipelines</li>
+                        </ul>
+                    </div>
+                </div>
 
-                <h3>Training Sessions</h3>
-                <p>Hands-on training for your team, covering device operation, experiment automation, data quality assurance, and best practices for reproducible research.</p>
+                <div class="service-card">
+                    <span class="label">Service</span>
+                    <h3>Training Sessions</h3>
+                    <div class="service-card-content">
+                        <p>Hands-on training for your team, covering device operation, experiment automation, data quality assurance, and best practices for reproducible research.</p>
+                    </div>
+                </div>
 
                 <div class="typographic-callout">
                     The right setup is not the most expensive one&mdash;it is the one that solves your research needs.
@@ -462,7 +490,7 @@
                     <div class="brand-item">Brain Products</div>
                     <div class="brand-item">Bitbrain</div>
                     <div class="brand-item">TEA</div>
-                    <div class="brand-item">Ergoneers</div>
+                    <div class="brand-item">Noldus</div>
                     <div class="brand-item">Soma Reality</div>
                     <div class="brand-item">Shimmer</div>
                 </div>

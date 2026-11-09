@@ -306,16 +306,24 @@
     </header>
 
     <main>
+        <section class="content-grid" id="problem">
+            <h2 class="section-marker">The problem</h2>
+            <div class="body-copy">
+                <p>The <a href="https://euit.fdsll.cat/en/research-groups/" target="_blank" rel="noopener noreferrer">Complex Health Diagnoses and Interventions from Occupation and Care (OCCARE)</a> research group needed to collect health data from <a href="https://www.fitbit.com/" target="_blank" rel="noopener noreferrer">Fitbit</a> devices worn by participants recovering from an ictus (stroke). Data collection had to continue across two very different settings: while participants were hospitalised and after they returned home.</p>
+
+                <p>For the study to rely on this data, the research team also needed to assess its quality and see whether participants were consistently wearing their devices. They needed a practical way to spot missing or unreliable data and monitor adherence throughout the study.</p>
+            </div>
+        </section>
 
         <section class="content-grid" id="platform">
             <h2 class="section-marker">The platform</h2>
             <div class="body-copy">
-                <p>This project enables the <a href="https://euit.fdsll.cat/en/research-groups/" target="_blank"> Complex Health Diagnoses and Interventions from Occupation and Care (OCCARE)</a> research group with a self-hosted platform for collecting continuous health data from research participants via Fitbit wearable devices. It handles the full lifecycle: enrolling participants through OAuth, syncing daily health metrics, and visualising the data in Grafana dashboards&mdash;built specifically for researchers running wearable device studies.</p>
+                <p>To solve those issues, we built a self-hosted platform to support data gathering using <a href="https://developers.google.com/health/reference/rest" target="_blank" rel="noopener noreferrer">Google Health API</a> throughout participants' recovery, both in hospital and at home. We provided <a href="https://www.fitbit.com/" target="_blank" rel="noopener noreferrer">Fitbit</a> devices to participants who paired them with their Google accounts and proveded authorisation for the researchers to access their data triugh secure enrollment in the study. The system was able to automatically syncs steps, heart rate, sleep, and activity data each day to an encrypted local database. All data was stored in a structured time series database to facilitate analysis.</p>
 
-                <p>Participants connect their Fitbit accounts through a secure enrollment page. The system then automatically collects steps, heart rate, sleep, and activity data on a daily basis, storing everything in an encrypted local database. When the same Fitbit device is handed to a new participant, the system cleanly revokes the previous user's tokens and transitions the enrollment.</p>
+                <p>In order to then be able to visualise and monitor the data collection, we deployed a <a href="https://grafana.com/docs/grafana/latest/" target="_blank" rel="noopener noreferrer">Grafana</a> container with two dashboards give the research team a view of participant-level and study-wide data, helping them track collection, assess data quality, identify gaps, and monitor device-wearing adherence.</p>
 
                 <div class="callout">
-                    The platform is designed for clinical research workflows: compliance-grade audit logging, automatic data quality detection, and a zero-open-ports deployment model accessible only through a Cloudflare tunnel.
+                    Encrypted local storage, audit logging, and a deployment with no publicly open server ports help support secure clinical research workflows.
                 </div>
             </div>
         </section>
@@ -323,7 +331,7 @@
         <section class="content-grid" id="why">
             <h2 class="section-marker">Why it matters</h2>
             <div class="body-copy">
-                <p>Wearable devices generate rich longitudinal health data, but collecting it for research is cumbersome. Fitbit's consumer APIs weren't designed for multi-participant studies, and managing OAuth tokens, rate limits, and data gaps at scale becomes a significant burden for research teams.</p>
+                <p>Wearable devices generate rich longitudinal health data, but collecting it for research is cumbersome. Google only provides manual ways of collecting data trhough <a href="https://support.google.com/accounts/answer/3024190?hl=en&ai1hc=1" target="_blank" rel="noopener noreferrer">Google Takeout</a>. The Google Health consumer app weren't designed for multi-participant studies, and managing OAuth tokens, rate limits, and data gaps at scale becomes a significant burden for research teams.</p>
 
                 <p>This platform abstracts that complexity. A clinician enrolls participants in minutes, daily syncing runs unattended, and dashboards give researchers real-time visibility into study progress. The system handles the messy realities of real-world data collection&mdash;devices that don't sync, tokens that expire, participants who share devices&mdash;so researchers can focus on analysis rather than infrastructure.</p>
             </div>
@@ -332,16 +340,15 @@
         <section class="content-grid" id="setup">
             <h2 class="section-marker">Technical setup</h2>
             <div class="body-copy">
-                <p>The system is built around four components, deployed on a single server with Docker and systemd.</p>
+                <p>The system is built around four components, deployed on a single server with <a href="https://docs.docker.com/" target="_blank" rel="noopener noreferrer">Docker</a> and <a href="https://systemd.io/" target="_blank" rel="noopener noreferrer">systemd</a>.</p>
 
                 <ul class="tech-specs">
-                    <li><span class="spec-label">Enrollment</span><span>Flask web app with Fitbit OAuth, Fernet-encrypted token storage, CSRF protection, per-endpoint rate limiting</span></li>
+                    <li><span class="spec-label">Hosting</span><span>The server application is hosted on a VPS on a European-based cloud provider with a strict firewall configuration</span></li>
+                    <li><span class="spec-label">Secure Access</span><span>The entire application sits behind a <a href="https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/" target="_blank" rel="noopener noreferrer">Cloudflare Tunnel</a> with <a href="https://developers.cloudflare.com/cloudflare-one/access-controls/" target="_blank" rel="noopener noreferrer">application access control</a>, ensuring it can only be accessed by researchers</span></li>
+                    <li><span class="spec-label">Enrollment</span><span><a href="https://flask.palletsprojects.com/" target="_blank" rel="noopener noreferrer">Flask</a> web app with <a href="https://developers.google.com/identity/protocols/oauth2" target="_blank" rel="noopener noreferrer">Google OAuth</a>, Fernet-encrypted token storage, CSRF protection, per-endpoint rate limiting</span></li>
                     <li><span class="spec-label">Sync engine</span><span>CLI module with configurable data streams (steps, heart rate, sleep, activity), 0.5s API pacing, two-timestamp data quality tracking</span></li>
-                    <li><span class="spec-label">API client</span><span>Structured error hierarchy with thread-safe per-user token refresh via RLock closures</span></li>
-                    <li><span class="spec-label">Dashboards</span><span>Dockerised Grafana with SQLite datasource plugin, auto-provisioned per-participant and study-wide views</span></li>
+                    <li><span class="spec-label">Dashboards</span><span><a href="https://docs.docker.com/" target="_blank" rel="noopener noreferrer">Docker</a>-deployed <a href="https://grafana.com/docs/grafana/latest/" target="_blank" rel="noopener noreferrer">Grafana</a> with a <a href="https://www.sqlite.org/docs.html" target="_blank" rel="noopener noreferrer">SQLite</a> datasource plugin, auto-provisioned per-participant and study-wide views</span></li>
                     <li><span class="spec-label">Audit logging</span><span>Structured JSONL logs covering enrollment, sync, token refresh, device handoff, and auth failures</span></li>
-                    <li><span class="spec-label">Security</span><span>Fernet token encryption (AES-128-CBC + HMAC-SHA256), Cloudflare tunnel, localhost-only ports</span></li>
-                    <li><span class="spec-label">Deployment</span><span>Two-command server bootstrap, daily systemd timers for sync and backup</span></li>
                 </ul>
             </div>
         </section>

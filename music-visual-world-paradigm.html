@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="How we adapted the Visual World Paradigm to music reading with Tobii Pro Fusion eye tracking — study design, setup, and rationale.">
+    <meta name="description" content="An eye-tracking study adapting the Visual World Paradigm to music reading, testing how musicians match musical notation to audio.">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Biosignal Systems">
     <meta property="og:title" content="Music Visual World Paradigm — Biosignal Systems">
-    <meta property="og:description" content="How we adapted the Visual World Paradigm to music reading with Tobii Pro Fusion eye tracking — study design, setup, and rationale.">
+    <meta property="og:description" content="An eye-tracking study adapting the Visual World Paradigm to music reading, testing how musicians match musical notation to audio.">
     <meta property="og:url" content="https://biosignalsystems.com/music-visual-world-paradigm.html">
     <meta property="og:image" content="https://biosignalsystems.com/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Music Visual World Paradigm — Biosignal Systems">
-    <meta name="twitter:description" content="How we adapted the Visual World Paradigm to music reading with Tobii Pro Fusion eye tracking — study design, setup, and rationale.">
+    <meta name="twitter:description" content="An eye-tracking study adapting the Visual World Paradigm to music reading, testing how musicians match musical notation to audio.">
     <title>Music Visual World Paradigm — Biosignal Systems</title>
     <link rel="canonical" href="https://biosignalsystems.com/music-visual-world-paradigm.html">
     <script type="application/ld+json">
@@ -32,7 +32,7 @@
                 "@type": "Article",
                 "@id": "https://biosignalsystems.com/music-visual-world-paradigm.html#article",
                 "headline": "Music Visual World Paradigm",
-                "description": "Adapting the Visual World Paradigm to music reading with Tobii Pro Fusion eye tracking — study design, setup, and rationale.",
+                "description": "An eye-tracking study adapting the Visual World Paradigm to music reading, testing how musicians match musical notation to audio.",
                 "url": "https://biosignalsystems.com/music-visual-world-paradigm.html",
                 "isPartOf": { "@id": "https://biosignalsystems.com/#org" },
                 "about": [
@@ -316,43 +316,50 @@
 
     <main>
 
-        <section class="content-grid" id="experiment">
-            <h2 class="section-marker">The experiment</h2>
+        <section class="content-grid" id="problem">
+            <h2 class="section-marker">The problem</h2>
             <div class="body-copy">
-                <p>This project adapts the Visual World Paradigm&mdash;a well-established method in psycholinguistics&mdash;to the domain of music reading. The goal is to understand how musicians process musical notation and, ultimately, to test whether alternative notational designs could improve reading efficiency.</p>
+                <p>The rsearchers wanted to explor ways to study how musicians connect what they hear with what they read in musical notation. The Visual World Paradigm is well established in psycholinguistics, where eye movements show how people integrate spoken language with visual information, but applying the method to music reading requires a task designed around musical audio and notation.</p>
 
-                <p>Participants listen to a short musical excerpt while viewing multiple notation fragments on screen. One fragment correctly represents the audio; the others contain errors. Using eye-tracking, we measure where participants look and how quickly they identify the correct notation.</p>
+                <p>The study asks whether eye-tracking can reveal how efficiently musicians identify the notation that matches an excerpt, and whether alternative notation designs could make music easier to read.</p>
+            </div>
+        </section>
 
-                <p>This approach mirrors spoken word recognition studies in language research, where eye movements reveal how people integrate auditory and visual information in real time.</p>
+        <section class="content-grid" id="platform">
+            <h2 class="section-marker">The solution</h2>
+            <div class="body-copy">
+                <p>We adapted the Visual World Paradigm for music using Tobii Pro Lab's Advanced Screen Project. The screen displayed three horizontal lines of notation: a target, a distractor, and a foil. For each trial, participants heard an audio excerpt corresponding to the target line while viewing all three options.</p>
+
+                <p>A small Python script generated all possible permutations of the visual stimuli and audio, so they could be presented in randomized, coherent triplets. As participants compared the notation with what they heard, eye tracking recorded where they looked and how their gaze changed during the task.</p>
+
+                <p>The within-subject design had each participant complete the conditions with stimuli presented in a randomized order. This made it possible to compare performance across conditions while accounting for differences between participants.</p>
+
+                <div class="callout">
+                    Pairing musical audio, notation choices, and eye movements makes real-time music reading measurable.
+                </div>
             </div>
         </section>
 
         <section class="content-grid" id="why">
             <h2 class="section-marker">Why it matters</h2>
             <div class="body-copy">
-                <p>Music notation lacks the semantic anchors that guide language processing. By examining how musicians' gaze patterns evolve during audio-visual matching tasks, we can identify which aspects of notation design help or hinder comprehension.</p>
-
-                <p>The long-term aim is to validate this paradigm for music, then apply it to compare conventional notation against new designs that may be easier to learn and read.</p>
-
-                <div class="callout">
-                    Understanding how musicians read is the first step toward designing notation that works with the brain, not against it.
-                </div>
+                <p>This was the firs step towards validating this paradigm for music reading. Hopefully this creates a way to compare conventional notation with alternative designs using observable reading behaviour. The long-term aim is to find notation that is easier to learn and read, guided by evidence about how musicians process it.</p>
             </div>
         </section>
 
         <section class="content-grid" id="setup">
             <h2 class="section-marker">Technical setup</h2>
             <div class="body-copy">
-                <p>The experiment is built around a high-precision eye tracking configuration, designed for reliable measurement of gaze during music reading tasks.</p>
+                <p>The experiment combines screen-based eye tracking with a controlled, within-subject stimulus presentation. The setup captures gaze behaviour during music reading and records task performance for analysis.</p>
 
                 <ul class="tech-specs">
                     <li><span class="spec-label">Eye tracker</span><span>Tobii Pro Fusion at 250 Hz</span></li>
                     <li><span class="spec-label">Software</span><span>Tobii Pro Lab (Advanced Screen Project)</span></li>
+                    <li><span class="spec-label">Task</span><span>Listen to a short musical excerpt and identify the matching notation from multiple on-screen fragments</span></li>
+                    <li><span class="spec-label">Stimuli</span><span>One notation fragment matches the audio; the alternatives contain errors</span></li>
                     <li><span class="spec-label">Design</span><span>Within-subject, randomised stimulus presentation</span></li>
-                    <li><span class="spec-label">Variables</span><span>Response time, error rate, gaze patterns, fixation duration</span></li>
+                    <li><span class="spec-label">Measures</span><span>Response time, error rate, gaze patterns, and fixation duration</span></li>
                 </ul>
-
-                <p>The within-subject design ensures that each participant serves as their own control, maximising statistical power while keeping the sample size manageable for an exploratory study.</p>
             </div>
         </section>
 
